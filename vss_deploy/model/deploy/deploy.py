@@ -91,11 +91,11 @@ def load_depl(root_file: TextIO, base_dir: str) -> dict:
     '''
 
     yamlinclude.YamlIncludeConstructor.add_to_loader_class(
-        loader_class=yaml.FullLoader,
+        loader_class=yaml.SafeLoader,
         base_dir=base_dir,
         reader_map=READER_TABLE
     )
-    return yaml.load(root_file, Loader=yaml.FullLoader)
+    return yaml.load(root_file, Loader=yaml.SafeLoader)
 
 
 def get_depl_map(root_file: TextIO) -> VehicleDeployMap:
