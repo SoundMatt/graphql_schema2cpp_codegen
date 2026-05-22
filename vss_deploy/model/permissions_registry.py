@@ -43,7 +43,7 @@ class PermissionsRegistry:
         if not self.changed:
             return False
         with open(filename, 'w', encoding=encoding) as f:
-            yaml.dump(self.registry, f, encoding=encoding)
+            yaml.dump(self.registry, f)
             return True
 
     @classmethod
