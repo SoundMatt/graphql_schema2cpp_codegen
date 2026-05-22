@@ -26,8 +26,9 @@ class DeployFrancaIDLVersion:
             self.major = spec
             self.minor = 0
         elif isinstance(spec, float):
-            self.major = int(spec)
-            self.minor = int(spec - self.major)
+            parts = str(spec).split('.')
+            self.major = int(parts[0])
+            self.minor = int(parts[1]) if len(parts) > 1 else 0
         elif isinstance(spec, str):
             parts = spec.split('.')
             self.major = int(parts[0])
