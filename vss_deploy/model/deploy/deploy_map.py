@@ -98,7 +98,7 @@ class VehicleDeployMap:
                     value
                 )
         if isinstance(constants, list):
-            for key, value in constants[0]:
+            for key, value in constants[0].items():
                 constant_entry_name = f'{entry_name}_{key}'
                 depl_dict[constant_entry_name] = VehicleDeployEntry(
                     constant_entry_name,
@@ -132,6 +132,7 @@ class VehicleDeployMap:
         return iter(self._deploy_nodes.items())
 
     def __init__(self, raw_data: dict):
+        self._deploy_nodes = {}
         self.flat_deploy_model(self._deploy_nodes, '', raw_data)
 
     def __repr__(self) -> str:
