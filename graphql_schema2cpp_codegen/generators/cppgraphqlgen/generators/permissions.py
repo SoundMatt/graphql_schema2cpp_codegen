@@ -35,6 +35,6 @@ def generate_permissions_symbols(
         template.stream(variables).dump(output)
 
     Templates.permissions_symbols_known_symbols.stream(
-        gengenerator_params=params,
+        generator_params=params,
         permissions_registry=params.vss_graphql.permissions_registry,
     ).dump(output)

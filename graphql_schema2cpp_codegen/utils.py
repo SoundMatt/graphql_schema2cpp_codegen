@@ -15,4 +15,6 @@
 
 
 def upper_first_letter(text: str) -> str:
+    if not text:
+        return text
     return f'{text[0].upper()}{text[1:]}'
